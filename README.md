@@ -1,50 +1,99 @@
-# Welcome to your Expo app 👋
+# rn-tic-tac-toe — Multiplayer Tic‑Tac‑Toe 🎮
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**A small real‑time multiplayer Tic‑Tac‑Toe game built with Expo + React Native + TypeScript.**
 
-## Get started
+Play against another player over the network using a Socket.IO server. The mobile app handles the UI and game flow; the server manages rooms, turns, and game state.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 🚀 Features
 
-2. Start the app
+- Real-time multiplayer using Socket.IO
+- Clean, componentized UI (Board, Cells, GameHeader, Rematch button)
+- Game logic encapsulated in custom hooks (`useTicTacToeGame`, `useSocket`)
+- TypeScript for type-safety
+- Small and easy to extend for experiments or demos
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🔧 Tech stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Expo (React Native)
+- Node + TypeScript + socket
+- Socket.IO client (`socket.io-client`)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## ▶️ Quick start
 
-When you're ready, run:
+### Prerequisites
+
+- Node.js (recommended >= 16)
+- Expo CLI (optional) or use `npx expo` commands
+- A running Socket.IO server (this repo contains the client app only)
+
+### Install
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Configure the server URL
 
-## Learn more
+The app reads the Socket.IO server URL from the environment variable `EXPO_PUBLIC_API_URL`.
 
-To learn more about developing your project with Expo, look at the following resources:
+You can start the app with an environment variable inline (example for a local server):
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+EXPO_PUBLIC_API_URL=http://localhost:3333 npx expo start
+```
 
-## Join the community
+Or add a simple `.env` file (if you use a loader) and export the variable before starting the app:
 
-Join our community of developers creating universal apps.
+```env
+# .env
+EXPO_PUBLIC_API_URL=http://localhost:3333
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+> Note: The client app requires a compatible Socket.IO server. The server implementation is hosted in a separate repository: https://github.com/jmejiamu/tic-tac-toe-server
+
+The server should emit/receive the following events used by the client: `game_start`, `game_state`, `game_over`, `make_move`, `reset_game`. See the server repo for exact run instructions and examples.
+
+### Run
+
+```bash
+npm start
+# or
+npx expo start
+```
+
+Open in an emulator, simulator, or Expo Go (for LAN/tunnel, ensure your device can reach the server URL).
+
+---
+
+## 🎮 How to play
+
+1. Open the app and connect to the server (ensure `EXPO_PUBLIC_API_URL` points to your running server).
+2. Join or create a room (rooms & matching handled by server).
+3. Players take turns tapping an empty cell to place their symbol (X or O).
+4. When the game ends, players can request a rematch.
+
+---
+
+## 📁 Project structure
+
+- `app/` – router entry & top-level UI
+- `components/` – `Board.tsx`, `Cells.tsx`, `GameHeader.tsx`, `RematchButton.tsx`
+- `hooks/` – `useSocket.tsx`, `useTicTacToeGame.tsx` (game logic + socket integration)
+- `styles/` – shared styles
+- `types/` – TypeScript types
+
+---
+
+## 🛠 Development notes
+
+- Game logic lives in `hooks/useTicTacToeGame.tsx`. Tests are not included, but this is a good place to add unit tests if you extract pure logic.
+- Change visuals in `components/Board.tsx` and `styles/styles.tsx`.
+- `useSocket` expects a valid Socket.IO server URL and uses the WebSocket transport.
+
+---
